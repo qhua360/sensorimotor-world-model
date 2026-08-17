@@ -31,6 +31,9 @@ ENVIRONMENTS = (
     Environment("Reacher", "reacher", "reacher", 5.0, inverse_name_weight=1.0),
     Environment("Push-T", "pusht", "pusht", 30.0),
     Environment("OGBench-Cube", "ogbcube", "cube", 1.0),
+    # Expert corpus + noisy slice with grasp-failure coverage (le-stride-wm
+    # scripts/build_mixed.py); split to _train/_eval by make_episode_splits.py.
+    Environment("OGBench-Cube-Mixed", "ogbcube_mixed", "cube_mixed", 1.0),
 )
 
 

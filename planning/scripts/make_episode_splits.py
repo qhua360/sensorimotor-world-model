@@ -80,6 +80,7 @@ JOBS: tuple[SplitJob, ...] = (
         "cube_single_expert_eval.h5",
     ),
     SplitJob("reacher.h5", "reacher_train.h5", "reacher_eval.h5"),
+    SplitJob("cube_mixed.h5", "cube_mixed_train.h5", "cube_mixed_eval.h5"),
 )
 
 

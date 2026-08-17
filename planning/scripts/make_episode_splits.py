@@ -239,9 +239,21 @@ def main() -> int:
         action="store_true",
         help="Overwrite existing split files.",
     )
+    ap.add_argument(
+        "--only",
+        action="append",
+        default=None,
+        metavar="SOURCE",
+        help="Split only these source files (e.g. --only cube_mixed.h5). Repeatable. "
+        "Default: every job whose source exists — which on a box holding merge INPUTS "
+        "silently splits corpora the run never reads.",
+    )
     args = ap.parse_args()
     root = Path(args.root)
-    for job in JOBS:
+    jobs = JOBS if not args.only else tuple(j for j in JOBS if j.source in set(args.only))
+    if args.only and not jobs:
+        ap.error(f"--only matched no known job (choices: {[j.source for j in JOBS]})")
+    for job in jobs:
         run_job(root, job, args.force)
     return 0
 
